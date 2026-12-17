@@ -1,0 +1,13 @@
+# 009 · G12 仅离线风险演练
+
+不发任何有效投资提案，不接外部交易，不创建模拟资金账户。lead 绑定 008 回放与 003 行情，模拟时刻 2024-03-05T02:00:00.000000Z，可单向推进至 02:01:01Z 验证到期。独立于真实日期与实验；UTC 固定微秒 Z。测试不外联、不转派。读 01、11–13、18、20。
+
+## brain task-30 与 audit task-32
+brain 独占 `astra.guardian.rules`，`assess(snapshot:dict[str,Any])->dict[str,Any]` 确定性纯函数，audit 独立针对相同接口写验收和反例，不修改生产代码。严格检查完整输入，缺字段/无效/未知返回 BLOCK，不抛异常；不得使用浮点。标准输入 JSON：
+```
+{"mode":"OFFLINE","paused":false,"maintenance":false,"risk_lock":"NONE","reconciled":true,"account_fresh":true,"pending":false,"rules_known":true,"fees_known":true,"quote_health":"HEALTHY","phase":"OPEN","security_status":"ACTIVE","security_id":"SIM-A-1","board":"MAIN","instrument":"STOCK","ordinary":true,"side":"BUY","quantity":100,"lot":100,"sellable":0,"price":"12.00","tick":"0.01","min_price":"11.00","max_price":"13.00","fee":"5.00","available":"20000.00","equity":"20000.00","stock":"0.00","sector":"0.00","etf_sector":"0.00","risk":"0.00","lookthrough":true,"nav":"1.000000","peak":"1.000000","previous":"1.000000"}
+```
+金额非负规范小数字符串最多两位，净值正最多六位；peak>=nav 且 >=previous，均为已剔除外部流的单位净值。stock/sector/etf_sector/risk 分别为当前单股、同行业直接、ETF 同行业穿透、风险资产金额，任何不可信不一致保守 BLOCK。初版仅上述 SIM-A-1 普通主板股票，其他 ID、板块、ETF 下单未核实均拒绝。买入后最不利敞口按输入价格与数量计算，阈值分母用输入 equity（该参数约定为已预留费用后的保守净值），现金另查含费用。卖出不新增风险，可在 8/12% 锁下减仓，不能越过 15% 或其他全局阻断。严格整手，未知零股规则不放行。输出至少 `{verdict:'PASS'|'WARN'|'BLOCK',action:'NONE'|'REVIEW'|'TIGHTEN'|'FREEZE'|'HALT',drawdown:string|null,daily_loss:string|null,reasons:string[]}`，action 仅高水位回撤等级（取当前和 risk_lock 的最严级别），单日2%另给 WARN；缺 NAV 拒绝但不伪造历史锁。无实盘 PASS，PASS 只表示模拟通过。测试 `.venv\Scripts\python -m pytest` + mypy/ruff。
+
+## desk task-31 与 lead task-33
+入口 `/astra/trades`「风控演练」，状态 GET `/risk-lab` data `{version:number,at:string,lock:string,paused:boolean,ledger_version:number,ledger_locked:boolean,cases:Case[],last_check:Check|null}`。Check 是上述输出，Case `{case_id:string,proposal:string,manual:string|null,quantity:number,filled:number,expires_at:string,order_id:string|null,check:Check,reason:string}`。proposal 仅 BLOCKED/TEST_READY/ACKNOWLEDGED/EXPIRED/REJECTED/LINKED_TO_ORDER，manual 仅 SUBMITTED/PARTIAL/FILLED/CANCELLED/REJECTED/UNKNOWN。界面标明固定测试条件 SIM-A-1 100股、12元、5元夹具总费用；需先在交割回放页 3月5日 10:00 前期初并核对一致。无真实动作、无自动清仓。POST `/risk-lab` 所有写操作 {action,expected_version,expected_ledger_version,reason,password}，显式口令复验，返回同 GET。action：CHECK 创建固定试件；DROP8 / DROP12 / DROP15 分别注入回撤样本并持久锁；RECOVER 仅注入净值回升，不解锁；RESET 仅回升后人工确认清除模拟回撤锁，不解除紧急或账本锁；EXPIRE 推进时钟至失效。ACK / REJECT / RECORD / CANCELLED / REJECTED / UNKNOWN 还要 case_id；RECORD 额外 order_id (SIM-前缀同008)，仅记录已人工提交，CANCELLED/REJECTED 只记录已确认的人工事实，绝不叫撤单。已登记后到交割回放同 order_id 录入 BUY，刷新看部分或全部成交；余单取消保留已成交。状态改变版本冲突提示刷新，不重放。pnpm.cmd --dir frontend build/test，告知操作标签。lead 独占 0013、集成、验收。

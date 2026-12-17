@@ -1,0 +1,12 @@
+.risk-lab, .risk-columns { display: grid; gap: 16px }
+.risk-lab { font-variant-numeric: tabular-nums }
+.risk-columns { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.risk-lab h2, .risk-lab h3 { margin-bottom: 8px }
+.risk-lab h3 { margin-top: 16px }
+.risk-lab .warning { margin: 0 }
+.risk-lab form { scroll-margin-top: 130px }
+.risk-lab form .warning, .risk-lab article .row { margin: 10px 0 }
+.risk-lab article { margin-top: 16px; padding-top: 6px; border-top: 1px solid var(--line) }
+.risk-buttons { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px }
+.risk-decision { padding-left: 12px; border-left: 2px solid var(--purple) }
+@media(max-width:800px) { .risk-columns { grid-template-columns: 1fr; gap: 8px } }

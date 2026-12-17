@@ -1,0 +1,38 @@
+{
+  "mode": "OFFLINE",
+  "utc": "2026-12-16T16:10:41.090492+00:00",
+  "seconds": 3.04,
+  "startup_ms": 557.46,
+  "psutil": "7.2.2",
+  "samples": 47,
+  "workers": 1,
+  "clients": 3,
+  "requests": 9,
+  "unique": 8,
+  "completed": 8,
+  "sse_resume": true,
+  "pause_without_worker": true,
+  "integrity": "ok",
+  "peak_bytes": {
+    "web": 80805888,
+    "worker": 48762880,
+    "data": 1017984
+  },
+  "combined_sampled_rss_bytes": 126709760,
+  "cpu_seconds": {
+    "web": 2.203125,
+    "worker": 1.1875
+  },
+  "http": {
+    "median_ms": 196.75,
+    "p95_ms": 236.76
+  },
+  "queue": {
+    "median_ms": 942.2,
+    "p95_ms": 1194.84
+  },
+  "completion": {
+    "median_ms": 953.88,
+    "p95_ms": 1205.63
+  }
+}

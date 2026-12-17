@@ -1,0 +1,21 @@
+[project]
+name = "astra-offline"
+version = "0.1.0"
+requires-python = ">=3.13,<3.15"
+dependencies = ["fastapi>=0.120,<1", "uvicorn>=0.38,<1", "pydantic-settings>=2.10,<3"]
+
+[dependency-groups]
+dev = ["pytest>=9,<10", "httpx>=0.28,<1", "mypy>=1.18,<3", "ruff>=0.14,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+mypy_path = "backend"
+explicit_package_bases = true
+
+[tool.ruff]
+line-length = 100
+src = ["backend"]

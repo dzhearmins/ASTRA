@@ -1,0 +1,13 @@
+.chat-columns { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr); gap:16px; align-items:start }
+.chat-columns .cmd-chat { width:100%; margin:0; max-width:none }
+.feishu { display:grid; gap:12px }
+.feishu h3, .feishu .warning, .feishu [role] { margin:0 }
+.feishu form { border-bottom:1px solid var(--line); padding-bottom:16px }
+.feishu textarea { margin-bottom:8px }
+.feishu form p, .feishu article p { margin-bottom:12px }
+.feishu article { padding:14px 0; border-top:1px solid var(--line) }
+.feishu article p { color:inherit; margin-top:8px; white-space:pre-wrap }
+.feishu article a { color:var(--purple); border:0; padding:9px 0 }
+.feishu article .row:last-child { margin-top:6px }
+.feishu button { font-size:13px }
+@media(max-width:1060px) { .chat-columns { grid-template-columns:minmax(0,1fr) } }

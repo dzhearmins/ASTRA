@@ -1,0 +1,7 @@
+{
+  "name":"astra-command", "private":true, "version":"0.1.0", "type":"module",
+  "packageManager":"pnpm@11.23.0",
+  "scripts":{"build":"tsc --noEmit && vite build","test":"vitest run"},
+  "dependencies":{"react":"^19.2.0","react-dom":"^19.2.0"},
+  "devDependencies":{"@types/react":"^19.2.0","@types/react-dom":"^19.2.0","typescript":"~5.9.3","vite":"^8.0.0","@vitejs/plugin-react":"^6.0.0","vitest":"^4.0.0"}
+}

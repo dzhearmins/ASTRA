@@ -1,0 +1,28 @@
+[Unit]
+Description=ASTRA OFFLINE Worker (isolated test only)
+After=local-fs.target astra-web.service
+ConditionPathExists=/var/lib/astra/offline/owner.scrypt
+ConditionPathExists=/var/lib/astra/offline/astra.sqlite3
+
+[Service]
+Type=exec
+User=astra
+Group=astra
+WorkingDirectory=/opt/astra/current
+EnvironmentFile=/etc/astra/astra.env
+ExecStart=/opt/astra/current/.venv/bin/python -m astra.worker
+UMask=0077
+Restart=no
+TimeoutStopSec=30s
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/astra
+RestrictAddressFamilies=AF_UNIX
+PrivateNetwork=yes
+IPAddressDeny=any
+StandardOutput=journal
+StandardError=journal

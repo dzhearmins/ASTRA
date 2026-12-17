@@ -1,0 +1,16 @@
+.tools/
+.venv*/
+.cache/
+__pycache__/
+.*_cache/
+*.pyc
+.env*
+!.env.example
+runtime/
+*.db*
+*.sqlite*
+*.log
+node_modules/
+dist/
+*.zip
+remoteserver.md

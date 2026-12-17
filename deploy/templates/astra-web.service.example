@@ -1,0 +1,28 @@
+[Unit]
+Description=ASTRA OFFLINE Web (loopback test only)
+After=local-fs.target
+ConditionPathExists=/var/lib/astra/offline/owner.scrypt
+ConditionPathExists=/opt/astra/current/frontend/dist/index.html
+
+[Service]
+Type=exec
+User=astra
+Group=astra
+WorkingDirectory=/opt/astra/current
+EnvironmentFile=/etc/astra/astra.env
+ExecStart=/opt/astra/current/.venv/bin/python -m astra.web --port 8765
+UMask=0077
+Restart=no
+TimeoutStopSec=30s
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/astra
+RestrictAddressFamilies=AF_UNIX AF_INET
+IPAddressDeny=any
+IPAddressAllow=127.0.0.1/32
+StandardOutput=journal
+StandardError=journal

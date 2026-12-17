@@ -1,0 +1,7 @@
+.settings-link { width:100%; margin-top:18px; color:var(--purple) }
+.admin select { display:block; width:100%; padding:12px 8px; margin:8px 0 18px; background:var(--bg); color:inherit; font:inherit; border:1px solid #313b4b; border-radius:8px }
+.admin .snapshot { margin:0 0 18px; padding:10px 14px; max-height:20vh; overflow:auto; color:var(--purple); background:var(--bg); border:1px solid var(--line); border-radius:8px }
+.admin .snapshot div { color:#e6edf3; margin-top:6px }
+.admin #price-help { display:block; margin:-12px 0 18px }
+.review { margin-top:16px }
+.review button { margin-top:12px }
